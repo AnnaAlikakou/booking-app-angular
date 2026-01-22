@@ -17,6 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
+            "baseHref": "/booking-app-angular/",
             "outputPath": "dist/booking-app-angular",
             "index": "src/index.html",
             "main": "src/main.ts",
