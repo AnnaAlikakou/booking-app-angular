@@ -1,0 +1,55 @@
+<app-home></app-home>
+
+<h2>New Reservation</h2>
+
+<form [formGroup]="reservationForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+    <div class=" col">
+        <label class="form-label">
+            Check In:
+        </label>
+        <input class="form-control" type="date" formControlName="checkIn">
+        <div class="text-danger"  *ngIf="reservationForm.get('checkIn')?.invalid  && reservationForm.get('checkIn')?.touched">
+            Check In date is required
+        </div>
+    </div>
+    <div class=" col">
+        <label class="form-label">
+            Check Out:
+        </label>
+        <input class="form-control"  type="date" formControlName="checkOut">
+        <div class="text-danger"  *ngIf="reservationForm.get('checkOut')?.invalid  && reservationForm.get('checkOut')?.touched">
+            Check Out date is required
+        </div>
+    </div>
+    </div>
+    <div class="form_blocks">
+        <label class="form-label">
+            Name:
+        </label>
+        <input class="form-control"  type="text" formControlName="name">
+        <div class="text-danger"  *ngIf="reservationForm.get('name')?.invalid  && reservationForm.get('name')?.touched">
+            Name is required
+        </div>
+    </div>
+     <div class="form_blocks">
+        <label class="form-label">
+            Email:
+        </label>
+        <input class="form-control"  type="email" formControlName="email">
+        <div class="text-danger"  *ngIf="reservationForm.get('email')?.invalid  && reservationForm.get('email')?.touched">
+            Email is required
+        </div>
+    </div>
+     <div class="form_blocks">
+        <label class="form-label">
+            Room:
+        </label>
+        <input class="form-control"  type="number" formControlName="room">
+        <div class="text-danger" *ngIf="reservationForm.get('room')?.invalid  && reservationForm.get('room')?.touched">
+            Room is required
+        </div>
+    </div>
+
+    <button class="btn btn-outline-light" type="submit" [disabled]="reservationForm.invalid"> Submit</button>
+</form>
